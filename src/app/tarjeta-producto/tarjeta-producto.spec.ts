@@ -11,6 +11,14 @@ describe('TarjetaProducto', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(TarjetaProducto);
+    fixture.componentRef.setInput('producto', {
+      id: 1,
+      nombre: 'Camisa de prueba',
+      precio: 50000,
+      imagen: 'prueba.jpg',
+      tallas: ['S', 'M'],
+      categoria: 'hombre',
+    });
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
