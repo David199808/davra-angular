@@ -26,4 +26,10 @@ describe('TarjetaProducto', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('muestra el nombre del producto', () => {
+    const html = fixture.nativeElement as HTMLElement;
+
+    expect(html.querySelector('h2')?.textContent).toContain('Camisa de prueba');
+  });
 });
