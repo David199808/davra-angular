@@ -11,11 +11,25 @@ describe('TarjetaProducto', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(TarjetaProducto);
+    fixture.componentRef.setInput('producto', {
+      id: 1,
+      nombre: 'Camisa de prueba',
+      precio: 50000,
+      imagen: 'prueba.jpg',
+      tallas: ['S', 'M'],
+      categoria: 'hombre',
+    });
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('muestra el nombre del producto', () => {
+    const html = fixture.nativeElement as HTMLElement;
+
+    expect(html.querySelector('h2')?.textContent).toContain('Camisa de prueba');
   });
 });
