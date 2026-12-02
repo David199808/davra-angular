@@ -1,0 +1,17 @@
+@if (producto(); as prenda) {
+  <img [src]="prenda.imagen" [alt]="prenda.nombre" />
+  <h1>{{ prenda.nombre }}</h1>
+  <p>{{ prenda.precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</p>
+
+  <ul>
+    @for (talla of prenda.tallas; track talla) {
+      <li>{{ talla }}</li>
+    }
+  </ul>
+
+  <a routerLink="/">← Volver</a>
+} @else if (api.productos().length === 0) {
+  <p>Cargando...</p>
+} @else {
+  <p>Prenda no encontrada</p>
+}
