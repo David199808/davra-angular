@@ -1,9 +1,10 @@
 import { Component, input, output } from '@angular/core';
 import { Producto, Talla } from '../modelos/producto';
 import { CurrencyPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, RouterLink],
   selector: 'app-tarjeta-producto',
   styleUrl: './tarjeta-producto.css',
   templateUrl: './tarjeta-producto.html',
