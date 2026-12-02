@@ -1,5 +1,7 @@
 <section>
   @for (prenda of productos(); track prenda.id) {
     <app-tarjeta-producto [producto]="prenda" (pedir)="agregar($event)"></app-tarjeta-producto>
+  } @empty {
+    <p>No hay prendas en esa talla</p>
   }
 </section>
