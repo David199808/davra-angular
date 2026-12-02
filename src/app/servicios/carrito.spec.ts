@@ -5,6 +5,7 @@ describe('Carrito', () => {
   let service: Carrito;
 
   beforeEach(() => {
+    localStorage.clear(); // casillero limpio antes de cada prueba
     TestBed.configureTestingModule({});
     service = TestBed.inject(Carrito);
   });
@@ -71,5 +72,13 @@ describe('Carrito', () => {
 
     expect(service.items().length).toBe(2);
     expect(service.cantidad()).toBe(3);
+  });
+
+  it('guarda el carrito en localStorage', () => {
+    service.agregar({ id: 1, talla: 'M' });
+    TestBed.tick(); // "Angular, ejecuta los efectos pendientes"
+
+    const guardado = localStorage.getItem('davra-carrito');
+    expect(guardado).toContain('"talla":"M"');
   });
 });

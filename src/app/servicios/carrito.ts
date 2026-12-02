@@ -1,13 +1,23 @@
 import { computed, Service, signal } from '@angular/core';
 import { Pedido } from '../modelos/pedido';
 import { Talla } from '../modelos/producto';
+import { effect } from '@angular/core';
 
 @Service()
 export class Carrito {
   // La caja: lista de pedidos, empieza vacía
-  items = signal<Pedido[]>([]);
+  items = signal<Pedido[]>(this.cargar());
   // El contador: suma las cantidades
   cantidad = computed(() => this.items().reduce((suma, p) => suma + p.cantidad, 0));
+  guardar = effect(() => {
+    localStorage.setItem('davra-carrito', JSON.stringify(this.items()));
+  });
+
+  cargar(): Pedido[] {
+    const texto = localStorage.getItem('davra-carrito');
+    // "¿Hay texto guardado? → sí: conviértelo en lista. No (primera visita, nunca ha comprado) → empieza con lista vacía."
+    return texto ? JSON.parse(texto) : [];
+  }
 
   //Agregar sin repetir
   agregar(pedido: Omit<Pedido, 'cantidad'>) {
