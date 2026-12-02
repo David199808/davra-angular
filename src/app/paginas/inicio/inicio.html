@@ -1,5 +1,11 @@
 <!--CONTENIDO DESTACADO-->
 <main>
+  @if (!sesion.esAdmin()) {
+    <button (click)="sesion.entrar()">Entrar como admin</button>
+  } @else {
+    <button (click)="sesion.salir()">Salir</button>
+    <a routerLink="/admin">Ir al panel</a>
+  }
   <section class="bienvenida">
     <h1 class="bienvenida__titulo">¡Bienvenidos a DAVRAWEAR!</h1>
     <p class="bienvenida__descripcion">

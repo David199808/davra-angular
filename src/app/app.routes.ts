@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Inicio } from './paginas/inicio/inicio';
+import { adminGuard } from './guards/admin-guard';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -13,6 +14,11 @@ export const routes: Routes = [
     path: 'carrito',
     loadComponent: () =>
       import('./paginas/carrito-pagina/carrito-pagina').then((m) => m.CarritoPagina),
+  },
+  {
+    path: 'admin',
+    loadComponent: () => import('./paginas/admin/admin').then((m) => m.Admin),
+    canActivate: [adminGuard],
   },
   {
     path: '**',
