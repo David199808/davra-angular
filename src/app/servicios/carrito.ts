@@ -48,4 +48,8 @@ export class Carrito {
       this.quitar(id, talla);
     }
   }
+
+  vaciar() {
+    this.items.set([]);
+  }
 }

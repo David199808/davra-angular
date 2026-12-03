@@ -1,11 +1,11 @@
 import { Component, computed, inject } from '@angular/core';
 import { Carrito } from '../../servicios/carrito';
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, NgOptimizedImage } from '@angular/common';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { TiendaApi } from '../../servicios/tienda-api';
 
 @Component({
-  imports: [CurrencyPipe, ReactiveFormsModule],
+  imports: [CurrencyPipe, ReactiveFormsModule, NgOptimizedImage],
   selector: 'app-carrito-pagina',
   styleUrl: './carrito-pagina.css',
   templateUrl: './carrito-pagina.html',
@@ -47,6 +47,8 @@ export class CarritoPagina {
       `\nTotal: $${this.total()}\n` +
       `Nombre: ${datos.nombre}\nCiudad: ${datos.ciudad}\n` +
       `Dirección: ${datos.direccion}\nCelular: ${datos.celular}`;
-    window.open(`https://wa.me/573112626937?text=${encodeURIComponent(mensaje)}`);
+    window.open(`https://wa.me/57000000000?text=${encodeURIComponent(mensaje)}`);
+    this.envio.reset();
+    this.carrito.vaciar();
   }
 }

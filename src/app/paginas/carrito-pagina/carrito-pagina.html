@@ -2,13 +2,24 @@
   @for (prenda of carrito.items(); track prenda.id + prenda.talla) {
     @let producto = buscar(prenda.id);
     @if (producto) {
-      <img [src]="producto.imagen" [alt]="producto.nombre" width="60" />
       <li>
-        {{ producto.nombre }} - {{ prenda.talla }} x {{ prenda.cantidad }} =
-        {{ producto.precio * prenda.cantidad | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
-        <button (click)="carrito.restar(prenda.id, prenda.talla)">-</button>
-        <button (click)="carrito.agregar({ id: prenda.id, talla: prenda.talla })">+</button>
-        <button (click)="carrito.quitar(prenda.id, prenda.talla)">x</button>
+        <img [ngSrc]="producto.imagen" [alt]="producto.nombre" width="60" height="60" />
+        <span class="detalle">
+          {{ producto.nombre }} - {{ prenda.talla }} x {{ prenda.cantidad }} =
+          {{ producto.precio * prenda.cantidad | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
+        </span>
+        <div class="acciones">
+          <button aria-label="Quitar uno" (click)="carrito.restar(prenda.id, prenda.talla)">
+            -
+          </button>
+          <button
+            aria-label="Sumar uno"
+            (click)="carrito.agregar({ id: prenda.id, talla: prenda.talla })"
+          >
+            +
+          </button>
+          <button aria-label="Eliminar" (click)="carrito.quitar(prenda.id, prenda.talla)">x</button>
+        </div>
       </li>
     }
   } @empty {

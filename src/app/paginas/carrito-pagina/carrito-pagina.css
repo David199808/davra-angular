@@ -1,0 +1,104 @@
+/* Toda la página: centrada y con ancho máximo */
+:host {
+  display: block;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Lista sin puntos */
+ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Cada prenda: foto | detalle | botones */
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+li img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.detalle {
+  flex: 1; /* ocupa todo el espacio que sobra */
+}
+
+.acciones {
+  display: flex;
+  gap: 4px;
+}
+
+.acciones button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Total */
+p {
+  text-align: right;
+  font-size: 1.25rem;
+}
+
+/* Formulario en columna */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+small {
+  color: #c62828; /* errores en rojo oscuro */
+}
+
+/* Botón de enviar con buen contraste */
+form button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+form button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
