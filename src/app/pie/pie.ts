@@ -8,5 +8,5 @@ import { RouterLink } from '@angular/router';
   templateUrl: './pie.html',
 })
 export class Pie {
-  anio = 2026;
+  anio = new Date().getFullYear();
 }
