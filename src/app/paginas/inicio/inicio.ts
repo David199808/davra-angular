@@ -1,6 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Sesion } from '../../servicios/sesion';
 
 @Component({
   imports: [RouterLink],
@@ -8,6 +7,4 @@ import { Sesion } from '../../servicios/sesion';
   styleUrl: './inicio.css',
   templateUrl: './inicio.html',
 })
-export class Inicio {
-  sesion = inject(Sesion);
-}
+export class Inicio {}
