@@ -5,9 +5,10 @@ import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angula
 import { TiendaApi } from '../../servicios/tienda-api';
 import { ConfirmationService } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [CurrencyPipe, ReactiveFormsModule, NgOptimizedImage, ButtonDirective],
+  imports: [CurrencyPipe, ReactiveFormsModule, NgOptimizedImage, ButtonDirective, RouterLink],
   selector: 'app-carrito-pagina',
   styleUrl: './carrito-pagina.css',
   templateUrl: './carrito-pagina.html',
