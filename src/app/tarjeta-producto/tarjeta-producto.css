@@ -43,13 +43,6 @@ button {
   margin-top: auto;
 }
 
-button {
-  border: none;
-  background: var(--fondo-negro);
-  color: var(--color-letra);
-  cursor: pointer;
-}
-
 button:active {
   transform: scale(0.97);
 }

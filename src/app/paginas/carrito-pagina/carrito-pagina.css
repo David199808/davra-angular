@@ -21,7 +21,7 @@ li {
   align-items: center;
   gap: 12px;
   padding: 12px;
-  border: 1px solid #333;
+  border: 1px solid #ddd;
   border-radius: 12px;
 }
 
@@ -63,7 +63,7 @@ form {
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  border: 1px solid #333;
+  border: 1px solid #ddd;
   border-radius: 12px;
 }
 
@@ -75,15 +75,15 @@ label {
 
 input {
   padding: 10px;
-  border: 1px solid #555;
+  border: 1px solid #ccc;
   border-radius: 8px;
-  background: #1e1e1e;
+  background: #fff;
   color: inherit;
   font: inherit;
 }
 
 small {
-  color: #ff6b6b; /* errores en rojo suave */
+  color: #c62828; /* errores en rojo oscuro */
 }
 
 /* Botón de enviar con buen contraste */
@@ -91,8 +91,8 @@ form button {
   padding: 12px;
   border: none;
   border-radius: 8px;
-  background: #fff;
-  color: #000;
+  background: #000;
+  color: #fff;
   font: inherit;
   font-weight: bold;
   cursor: pointer;

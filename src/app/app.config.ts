@@ -9,6 +9,22 @@ import { MessageService } from 'primeng/api';
 import { LOCALE_ID } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
 import localeEsCo from '@angular/common/locales/es-CO';
+import { definePreset } from '@primeuix/themes';
+
+const DavraTema = definePreset(Aura, {
+  semantic: {
+    colorScheme: {
+      light: {
+        primary: {
+          color: '{zinc.950}',
+          contrastColor: '#ffffff',
+          hoverColor: '{zinc.800}',
+          activeColor: '{zinc.700}',
+        },
+      },
+    },
+  },
+});
 
 registerLocaleData(localeEsCo);
 
@@ -19,7 +35,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(),
     providePrimeNG({
-      theme: { preset: Aura },
+      theme: { preset: DavraTema, options: { darkModeSelector: false } },
       license: PRIMEUI_LICENSE,
     }),
     MessageService,
