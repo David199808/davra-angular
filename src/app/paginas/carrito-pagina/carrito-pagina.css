@@ -32,6 +32,11 @@ li img {
   border-radius: 8px;
 }
 
+.vaciar {
+  display: flex;
+  justify-content: center;
+}
+
 .detalle {
   flex: 1; /* ocupa todo el espacio que sobra */
 }
