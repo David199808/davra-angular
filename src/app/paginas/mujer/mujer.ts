@@ -5,9 +5,10 @@ import { TarjetaProducto } from '../../tarjeta-producto/tarjeta-producto';
 import { TiendaApi } from '../../servicios/tienda-api';
 import { Talla } from '../../modelos/producto';
 import { Router } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [TarjetaProducto],
+  imports: [TarjetaProducto, RouterLink],
   selector: 'app-mujer',
   styleUrl: './mujer.css',
   templateUrl: './mujer.html',
@@ -16,6 +17,7 @@ export class Mujer {
   api = inject(TiendaApi);
   router = inject(Router);
   talla = input<string>();
+  tallas = ['S', 'M', 'L', 'XL'];
   buscar = input<string>();
   carrito = inject(Carrito);
   productos = computed(() =>

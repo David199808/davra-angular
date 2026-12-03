@@ -1,28 +1,25 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { Carrito } from '../../servicios/carrito';
 import { Pedido } from '../../modelos/pedido';
 import { TarjetaProducto } from '../../tarjeta-producto/tarjeta-producto';
 import { TiendaApi } from '../../servicios/tienda-api';
 import { Talla } from '../../modelos/producto';
 import { Router } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [TarjetaProducto],
+  imports: [TarjetaProducto, RouterLink],
   selector: 'app-hombre',
   styleUrl: './hombre.css',
   templateUrl: './hombre.html',
 })
 export class Hombre {
   api = inject(TiendaApi);
-
   router = inject(Router);
-
   talla = input<string>();
-
+  tallas = ['S', 'M', 'L', 'XL'];
   buscar = input<string>();
-
   carrito = inject(Carrito);
-
   productos = computed(() =>
     this.api.productos().filter((p) => {
       const texto = this.buscar()?.toLowerCase() ?? '';

@@ -7,6 +7,26 @@
   [value]="buscar() ?? ''"
   (input)="cambiarBusqueda(caja.value)"
 />
+<nav class="tallas" aria-label="Filtrar por talla">
+  <a
+    routerLink="."
+    [queryParams]="{ talla: null }"
+    queryParamsHandling="merge"
+    [class.activa]="!talla()"
+  >
+    Todas</a
+  >
+  @for (t of tallas; track t) {
+    <a
+      routerLink="."
+      [queryParams]="{ talla: t }"
+      queryParamsHandling="merge"
+      [class.activa]="talla() === t"
+    >
+      {{ t }}</a
+    >
+  }
+</nav>
 <section class="productos">
   @for (prenda of productos(); track prenda.id) {
     <app-tarjeta-producto [producto]="prenda" (pedir)="agregar($event)"></app-tarjeta-producto>
