@@ -4,9 +4,10 @@ import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { MessageService } from 'primeng/api';
+import { NgOptimizedImage } from '@angular/common';
 
 @Component({
-  imports: [CurrencyPipe, RouterLink, ButtonModule],
+  imports: [CurrencyPipe, RouterLink, ButtonModule, NgOptimizedImage],
   selector: 'app-tarjeta-producto',
   styleUrl: './tarjeta-producto.css',
   templateUrl: './tarjeta-producto.html',

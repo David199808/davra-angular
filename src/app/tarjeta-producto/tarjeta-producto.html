@@ -1,6 +1,6 @@
 <article>
   <a [routerLink]="['/producto', producto().id]">
-    <img [src]="producto().imagen" [alt]="producto().nombre" />
+    <img [ngSrc]="producto().imagen" [alt]="producto().nombre" width="300" height="300" />
     <h2>{{ producto().nombre }}</h2>
   </a>
   <p>{{ producto().precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</p>
