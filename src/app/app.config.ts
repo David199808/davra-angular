@@ -5,6 +5,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 import { PRIMEUI_LICENSE } from './primeui-license';
+import { MessageService } from 'primeng/api';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -15,5 +16,6 @@ export const appConfig: ApplicationConfig = {
       theme: { preset: Aura },
       license: PRIMEUI_LICENSE,
     }),
+    MessageService,
   ],
 };

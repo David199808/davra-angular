@@ -8,10 +8,16 @@
 
 <!-- BARRA DE NAVEGACION -->
 <nav class="menu">
-  <a class="menu__link menu__link--activo" routerLink="/">INICIO</a>
-  <a class="menu__link" routerLink="/hombre">HOMBRE</a>
-  <a class="menu__link" routerLink="/mujer">MUJER</a>
-  <a class="menu__link" routerLink="/carrito"
+  <a
+    class="menu__link"
+    routerLink="/"
+    routerLinkActive="activo"
+    [routerLinkActiveOptions]="{ exact: true }"
+    >INICIO</a
+  >
+  <a class="menu__link" routerLink="/hombre" routerLinkActive="activo">HOMBRE</a>
+  <a class="menu__link" routerLink="/mujer" routerLinkActive="activo">MUJER</a>
+  <a class="menu__link" routerLink="/carrito" routerLinkActive="activo"
     >CARRITO <span>🛒 ({{ carrito.cantidad() }})</span></a
   >
 </nav>

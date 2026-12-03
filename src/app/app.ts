@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { Encabezado } from './encabezado/encabezado';
 import { RouterOutlet } from '@angular/router';
+import { ToastModule } from 'primeng/toast';
 
 @Component({
-  imports: [Encabezado, RouterOutlet],
+  imports: [Encabezado, RouterOutlet, ToastModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

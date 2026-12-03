@@ -1,8 +1,9 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { Producto, Talla } from '../modelos/producto';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
+import { MessageService } from 'primeng/api';
 
 @Component({
   imports: [CurrencyPipe, RouterLink, ButtonModule],
@@ -12,9 +13,15 @@ import { ButtonModule } from 'primeng/button';
 })
 export class TarjetaProducto {
   producto = input.required<Producto>();
+  mensajes = inject(MessageService);
   pedir = output<{ id: number; talla: Talla }>();
 
   avisar(talla: string) {
     this.pedir.emit({ id: this.producto().id, talla: talla as Talla });
+    this.mensajes.add({
+      severity: 'success',
+      summary: 'Agregado',
+      detail: `${this.producto().nombre}, talla ${talla}`,
+    });
   }
 }
