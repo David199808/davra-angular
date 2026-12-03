@@ -26,6 +26,14 @@
     <li>Tu carrito está vacío</li>
   }
 </ul>
+@if (carrito.items().length > 0) {
+  <div class="vaciar">
+    <button pButton type="button" (click)="confirmarVaciar()">
+      <i class="pi-shopping-cart"></i>
+      Vaciar carrito
+    </button>
+  </div>
+}
 <p>
   <strong>Total a pagar: {{ total() | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</strong>
 </p>

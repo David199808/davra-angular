@@ -10,6 +10,7 @@ import { LOCALE_ID } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
 import localeEsCo from '@angular/common/locales/es-CO';
 import { definePreset } from '@primeuix/themes';
+import { ConfirmationService } from 'primeng/api';
 
 const DavraTema = definePreset(Aura, {
   semantic: {
@@ -39,5 +40,6 @@ export const appConfig: ApplicationConfig = {
       license: PRIMEUI_LICENSE,
     }),
     MessageService,
+    ConfirmationService,
   ],
 };

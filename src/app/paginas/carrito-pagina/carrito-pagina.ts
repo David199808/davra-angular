@@ -3,9 +3,11 @@ import { Carrito } from '../../servicios/carrito';
 import { CurrencyPipe, NgOptimizedImage } from '@angular/common';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { TiendaApi } from '../../servicios/tienda-api';
+import { ConfirmationService } from 'primeng/api';
+import { ButtonDirective } from 'primeng/button';
 
 @Component({
-  imports: [CurrencyPipe, ReactiveFormsModule, NgOptimizedImage],
+  imports: [CurrencyPipe, ReactiveFormsModule, NgOptimizedImage, ButtonDirective],
   selector: 'app-carrito-pagina',
   styleUrl: './carrito-pagina.css',
   templateUrl: './carrito-pagina.html',
@@ -13,6 +15,7 @@ import { TiendaApi } from '../../servicios/tienda-api';
 export class CarritoPagina {
   api = inject(TiendaApi);
   carrito = inject(Carrito);
+  confirmacion = inject(ConfirmationService);
   total = computed(() =>
     this.carrito.items().reduce((suma, prenda) => {
       const precio = this.buscar(prenda.id)?.precio ?? 0;
@@ -50,5 +53,17 @@ export class CarritoPagina {
     window.open(`https://wa.me/57000000000?text=${encodeURIComponent(mensaje)}`);
     this.envio.reset();
     this.carrito.vaciar();
+  }
+
+  confirmarVaciar() {
+    this.confirmacion.confirm({
+      header: 'Vaciar carrito',
+      message: '¿Seguro que quieres quitar todos los productos?',
+      acceptLabel: 'Sí, vaciar',
+      rejectLabel: 'Cancelar',
+      accept: () => {
+        this.carrito.vaciar();
+      },
+    });
   }
 }
