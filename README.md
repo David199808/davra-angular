@@ -1,59 +1,73 @@
-# DavraAngular
+# DAVRAWEAR
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+Tienda en línea de ropa urbana (streetwear) para hombre y mujer.
+Los clientes buscan sus prendas, eligen su talla, las agregan al carrito y hacen el pedido por WhatsApp.
 
-## Development server
+**Demo:** https://davrawear.netlify.app
 
-To start a local development server, run:
+> DAVRA nació como un proyecto en HTML, CSS y JavaScript.
+> Esta versión es la **reconstrucción completa en Angular**, aplicando lo que aprendí sobre componentes, servicios, rutas, pruebas y trabajo con Git y Jira.
 
-```bash
-ng serve
-```
+## Funciones
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Catálogo de hombre y mujer con productos de una API (DummyJSON).
+- **Buscador** por nombre y **botones de talla** que se combinan en la URL (`/hombre?talla=M&buscar=shirt`).
+- Tarjetas de carga (Skeleton) mientras llegan los productos, y mensaje si la API falla.
+- **Página de detalle** con descripción, selección de talla y botón para **compartir** la prenda.
+- **Carrito** con contador, basurero cuando queda una unidad y opción de vaciarlo con confirmación.
+- El carrito se guarda en el navegador (localStorage).
+- Formulario de envío con validaciones (celular colombiano).
+- Pedido por **WhatsApp** con el resumen de la compra.
+- Precios en pesos colombianos (`$ 119.960`).
+- Diseño adaptable a celular y PC.
 
-## Code scaffolding
+## Tecnologías
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Angular 22** (componentes standalone, signals, control flow)
+- **TypeScript**
+- **PrimeNG 22** con tema propio (`DavraTema`)
+- **Vitest** para pruebas unitarias
+- **Netlify** con despliegue automático y vista previa en cada pull request
+- **Jira** (Kanban) para organizar las tareas
 
-```bash
-ng generate component component-name
-```
+## Lo que apliqué
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- **Signals:** `signal`, `computed` y `effect`.
+- **Servicios** con `inject()` como única fuente de verdad (`Carrito`, `TiendaApi`).
+- **Datos remotos** con `httpResource` y un adaptador que traduce la API a mi modelo.
+- **Rutas** con parámetros (`/producto/:id`), query params, **lazy loading** y un **guard**.
+- **Formularios reactivos** con validaciones.
+- **Pruebas unitarias** del carrito y de los componentes.
+- **Accesibilidad:** HTML semántico, `alt`, `aria-label` y etiquetas en el formulario.
+- **Rendimiento:** imágenes con `NgOptimizedImage` y páginas separadas con lazy loading.
 
-```bash
-ng generate --help
-```
+## Forma de trabajo
 
-## Building
+Cada tarea es un ticket en Jira (`DAVRA-4`, `DAVRA-5`…). Por cada ticket creo una rama, abro un pull request con su descripción, reviso la vista previa de Netlify y hago merge a `main`.
 
-To build the project run:
+## Cómo correrlo en tu computador
 
-```bash
-ng build
-```
+1. Clona el repositorio e instala las dependencias:
+   ```bash
+   npm install
+   ```
+2. PrimeNG 22 necesita una llave de licencia (hay una gratuita para estudiantes en primeui.dev).
+   Copia `src/app/primeui-license.example.ts` como `src/app/primeui-license.ts` y pon tu llave.
+3. Inicia el servidor:
+   ```bash
+   ng serve
+   ```
+4. Abre `http://localhost:4200`.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Para correr las pruebas: `ng test`
 
-## Running unit tests
+## Próximos pasos
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- Backend con **Java, Spring Boot y SQL Server**: productos, tallas con stock y pedidos guardados.
+- Login real con JWT para el panel de administración.
+- Galería de fotos en el detalle.
 
-```bash
-ng test
-```
+## Autor
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Juan David Gómez Aldana**: desarrollador en formación.
+GitHub: [David199808](https://github.com/David199808)
