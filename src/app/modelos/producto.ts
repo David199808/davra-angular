@@ -8,4 +8,5 @@ export interface Producto {
   tallas: Talla[];
   categoria: Categoria;
   imagen: string;
+  descripcion: string;
 }

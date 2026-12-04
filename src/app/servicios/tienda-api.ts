@@ -36,6 +36,7 @@ export class TiendaApi {
       imagen: p.thumbnail,
       tallas: ['S', 'M', 'L', 'XL'],
       categoria: CATEGORIAS[p.category],
+      descripcion: p.description,
     };
   }
 }
