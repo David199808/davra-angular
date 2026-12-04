@@ -6,9 +6,10 @@ import { TiendaApi } from '../../servicios/tienda-api';
 import { Talla } from '../../modelos/producto';
 import { Router } from '@angular/router';
 import { RouterLink } from '@angular/router';
+import { SkeletonModule } from 'primeng/skeleton';
 
 @Component({
-  imports: [TarjetaProducto, RouterLink],
+  imports: [TarjetaProducto, RouterLink, SkeletonModule],
   selector: 'app-mujer',
   styleUrl: './mujer.css',
   templateUrl: './mujer.html',
@@ -20,6 +21,7 @@ export class Mujer {
   tallas = ['S', 'M', 'L', 'XL'];
   buscar = input<string>();
   carrito = inject(Carrito);
+
   productos = computed(() =>
     this.api.productos().filter((p) => {
       const texto = this.buscar()?.toLowerCase() ?? '';

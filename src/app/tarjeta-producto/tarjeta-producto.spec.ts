@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TarjetaProducto } from './tarjeta-producto';
 import { provideRouter } from '@angular/router';
+import { MessageService } from 'primeng/api';
 
 describe('TarjetaProducto', () => {
   let component: TarjetaProducto;
@@ -9,7 +10,7 @@ describe('TarjetaProducto', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TarjetaProducto],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), MessageService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TarjetaProducto);

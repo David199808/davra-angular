@@ -6,9 +6,10 @@ import { TiendaApi } from '../../servicios/tienda-api';
 import { Talla } from '../../modelos/producto';
 import { Router } from '@angular/router';
 import { RouterLink } from '@angular/router';
+import { SkeletonModule } from 'primeng/skeleton';
 
 @Component({
-  imports: [TarjetaProducto, RouterLink],
+  imports: [TarjetaProducto, RouterLink, SkeletonModule],
   selector: 'app-hombre',
   styleUrl: './hombre.css',
   templateUrl: './hombre.html',
@@ -20,16 +21,13 @@ export class Hombre {
   tallas = ['S', 'M', 'L', 'XL'];
   buscar = input<string>();
   carrito = inject(Carrito);
+
   productos = computed(() =>
     this.api.productos().filter((p) => {
       const texto = this.buscar()?.toLowerCase() ?? '';
-
       const esHombre = p.categoria === 'hombre';
-
       const tieneTalla = !this.talla() || p.tallas.includes(this.talla() as Talla);
-
       const coincide = !texto || p.nombre.toLowerCase().includes(texto);
-
       return esHombre && tieneTalla && coincide;
     }),
   );
