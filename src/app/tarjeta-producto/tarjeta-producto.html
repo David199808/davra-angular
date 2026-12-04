@@ -4,14 +4,15 @@
     <h2>{{ producto().nombre }}</h2>
   </a>
   <p>{{ producto().precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</p>
-  <select #selectTalla>
-    @for (talla of producto().tallas; track talla) {
-      <option [value]="talla">{{ talla }}</option>
-    }
-  </select>
+  <p-select
+    [options]="producto().tallas"
+    [(ngModel)]="tallaElegida"
+    placeholder="Elige tu talla"
+    ariaLabel="Talla"
+  ></p-select>
 
-  <button pButton type="button" (click)="avisar(selectTalla.value)">
-    <i class="pi pi-shopping-cart"></i>
+  <button pButton [disabled]="!tallaElegida()" (click)="avisar()">
+    <i class="pi pi-shopping-cart" aria-hidden="true"></i>
     Agregar al carrito
   </button>
 </article>

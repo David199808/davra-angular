@@ -1,15 +1,28 @@
 @if (producto(); as prenda) {
-  <img [src]="prenda.imagen" [alt]="prenda.nombre" />
-  <h1>{{ prenda.nombre }}</h1>
-  <p>{{ prenda.precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</p>
+  <article class="detalle">
+    <img [ngSrc]="prenda.imagen" [alt]="prenda.nombre" width="600" height="600" priority />
 
-  <ul>
-    @for (talla of prenda.tallas; track talla) {
-      <li>{{ talla }}</li>
-    }
-  </ul>
+    <div class="info">
+      <a routerLink="/" class="volver">
+        <i class="pi pi-arrow-left" aria-hidden="true"></i> Volver
+      </a>
+      <h1>{{ prenda.nombre }}</h1>
+      <p class="precio">{{ prenda.precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</p>
+      <p class="descripcion">{{ prenda.descripcion }}</p>
 
-  <a routerLink="/">← Volver</a>
+      <p-select
+        [options]="prenda.tallas"
+        [(ngModel)]="tallaElegida"
+        placeholder="Elige tu talla"
+        ariaLabel="Talla"
+      >
+      </p-select>
+      <button pButton [disabled]="!tallaElegida()" (click)="agregar(prenda)">
+        <i class="pi pi-shopping-cart" aria-hidden="true"></i>
+        Agregar al carrito
+      </button>
+    </div>
+  </article>
 } @else if (api.recurso.isLoading()) {
   <p>Cargando...</p>
 } @else if (api.recurso.error()) {

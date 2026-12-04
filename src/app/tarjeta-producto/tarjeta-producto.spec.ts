@@ -21,6 +21,7 @@ describe('TarjetaProducto', () => {
       imagen: 'prueba.jpg',
       tallas: ['S', 'M'],
       categoria: 'hombre',
+      descripcion: 'tela de algodon',
     });
     component = fixture.componentInstance;
     await fixture.whenStable();

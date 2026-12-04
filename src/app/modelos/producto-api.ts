@@ -4,6 +4,7 @@ export type ProductoApi = {
   price: number;
   thumbnail: string;
   category: string;
+  description: string;
 };
 
 export type RespuestaApi = {
