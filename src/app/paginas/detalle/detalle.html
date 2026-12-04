@@ -10,8 +10,10 @@
   </ul>
 
   <a routerLink="/">← Volver</a>
-} @else if (api.productos().length === 0) {
+} @else if (api.recurso.isLoading()) {
   <p>Cargando...</p>
+} @else if (api.recurso.error()) {
+  <p>No pudimos cargar la prenda</p>
 } @else {
   <p>Prenda no encontrada</p>
 }
