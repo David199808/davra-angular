@@ -35,4 +35,25 @@ export class Detalle {
       detail: `${prenda.nombre}, talla ${talla}`,
     });
   }
+
+  async compartir(prenda: Producto) {
+    const enlace = window.location.href;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: prenda.nombre,
+          text: `Mira esta prenda en DAVRAWEAR: ${prenda.nombre}`,
+          url: enlace,
+        });
+      } catch {}
+    } else {
+      await navigator.clipboard.writeText(enlace);
+      this.mensajes.add({
+        severity: 'info',
+        summary: 'Enlace copiado',
+        detail: 'Ya puedes pegarlo donde quieras',
+      });
+    }
+  }
 }

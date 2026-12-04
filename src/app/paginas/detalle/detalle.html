@@ -21,6 +21,9 @@
         <i class="pi pi-shopping-cart" aria-hidden="true"></i>
         Agregar al carrito
       </button>
+      <button pButton [outlined]="true" (click)="compartir(prenda)">
+        <i class="pi pi-share-alt" aria-hidden="true"> Compartir </i>
+      </button>
     </div>
   </article>
 } @else if (api.recurso.isLoading()) {
