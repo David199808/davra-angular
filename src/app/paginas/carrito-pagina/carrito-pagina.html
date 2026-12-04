@@ -1,3 +1,9 @@
+@if (carrito.items().length > 0) {
+  <a routerLink="/" class="volver" aria-label="Seguir comprando">
+    <i class="pi pi-arrow-left" aria-hidden="true"></i>
+    Seguir comprando
+  </a>
+}
 <ul>
   @for (prenda of carrito.items(); track prenda.id + prenda.talla) {
     @let producto = buscar(prenda.id);
@@ -5,20 +11,30 @@
       <li>
         <img [ngSrc]="producto.imagen" [alt]="producto.nombre" width="60" height="60" />
         <span class="detalle">
-          {{ producto.nombre }} - {{ prenda.talla }} x {{ prenda.cantidad }} =
+          {{ producto.nombre }} - Talla: {{ prenda.talla }} =
           {{ producto.precio * prenda.cantidad | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
         </span>
         <div class="acciones">
-          <button aria-label="Quitar uno" (click)="carrito.restar(prenda.id, prenda.talla)">
-            -
-          </button>
+          @if (prenda.cantidad === 1) {
+            <button
+              aria-label="Elimiar del carrito"
+              (click)="carrito.restar(prenda.id, prenda.talla)"
+            >
+              <i class="pi pi-trash" aria-hidden="true"></i>
+            </button>
+          } @else {
+            <button aria-label="Quitar uno" (click)="carrito.restar(prenda.id, prenda.talla)">
+              -
+            </button>
+          }
+
+          <span class="cantidad"> {{ prenda.cantidad }}</span>
           <button
             aria-label="Sumar uno"
             (click)="carrito.agregar({ id: prenda.id, talla: prenda.talla })"
           >
             +
           </button>
-          <button aria-label="Eliminar" (click)="carrito.quitar(prenda.id, prenda.talla)">x</button>
         </div>
       </li>
     }
@@ -32,7 +48,7 @@
 @if (carrito.items().length > 0) {
   <div class="vaciar">
     <button pButton type="button" (click)="confirmarVaciar()">
-      <i class="pi-shopping-cart"></i>
+      <i class="pi pi-trash" aria-hidden="true"></i>
       Vaciar carrito
     </button>
   </div>
